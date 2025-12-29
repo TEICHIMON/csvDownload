@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    【规范要求】
+    1. 所有 SQL 必须在 XML 文件中定义，禁止使用 @Select 等注解
+    2. 所有 UPDATE 语句必须显式包含 WHERE 条件检查
+    3. 金额字段使用 DECIMAL(20, 4)
+-->
+<mapper namespace="com.example.csvdownload.mapper.AccountMapper">
+    
+    <!-- 结果映射 -->
+    <resultMap id="AccountResultMap" type="com.example.csvdownload.entity.AccountPO">
+        <id property="id" column="id"/>
+        <result property="accountNo" column="account_no"/>
+        <result property="userId" column="user_id"/>
+        <result property="accountType" column="account_type"/>
+        <result property="balance" column="balance"/>
+        <result property="currency" column="currency"/>
+        <result property="status" column="status"/>
+        <result property="version" column="version"/>
+        <result property="extra" column="extra"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+    
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, account_no, user_id, account_type, balance, currency, 
+        status, version, extra, created_at, updated_at
+    </sql>
+    
+    <!-- 获取所有账户 -->
+    <select id="selectAll" resultMap="AccountResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM t_account
+        ORDER BY id
+    </select>
+    
+    <!-- 根据 ID 查询 -->
+    <select id="selectById" resultMap="AccountResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM t_account
+        WHERE id = #{id}
+    </select>
+    
+    <!-- 根据账户号查询 -->
+    <select id="selectByAccountNo" resultMap="AccountResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM t_account
+        WHERE account_no = #{accountNo}
+    </select>
+    
+    <!-- 根据用户ID查询账户列表 -->
+    <select id="selectByUserId" resultMap="AccountResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM t_account
+        WHERE user_id = #{userId}
+        ORDER BY id
+    </select>
+    
+    <!-- 根据账户类型查询 -->
+    <select id="selectByAccountType" resultMap="AccountResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM t_account
+        WHERE account_type = #{accountType}
+        ORDER BY id
+    </select>
+    
+    <!-- 根据状态查询 -->
+    <select id="selectByStatus" resultMap="AccountResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM t_account
+        WHERE status = #{status}
+        ORDER BY id
+    </select>
+    
+    <!-- 根据币种查询 -->
+    <select id="selectByCurrency" resultMap="AccountResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM t_account
+        WHERE currency = #{currency}
+        ORDER BY id
+    </select>
+    
+</mapper>
